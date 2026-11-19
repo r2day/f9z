@@ -6,11 +6,11 @@
 
 ## 问题
 
-### P1 同一笔订单的金额用了三种单位
+### P1 同一笔订单的金额用了多种单位
 
-`order/model.go` 的 `PriceInfo`：`OriginalPrice` 等是字符串，注释为单位元；`PayPrice` 是 `int64`，注释为单位分；`RealPrice` 是 `float64`，注释为单位元。`pay/model.go` 的 `PayAmount` 注释为单位分。`order/model.go` 的 `RefundInfo.TotalAmount` 注释为单位元。
+`order/model.go` 的 `PriceInfo`：`OriginalPrice` 等是字符串，注释为单位元；`PayPrice` 是 `int64`，注释写明「单位：元，取整；非分」；`RealPrice` 是 `float64`，注释为单位元。`pay/model.go` 的 `PayAmount` 注释仍为单位分。`RefundInfo.TotalAmount` 注释为单位元。
 
-pay-api 已有对应症状：预下单用取整后的 `PayPrice`，回调应付优先 `RealPrice`（见 pay-api 的 `docs/optimization-2026-11-19.md`）。单位不统一时，调用方会少收或多退。
+取整后的 `PayPrice` 和带小数的 `RealPrice` 会差出分。pay-api 预下单用 `PayPrice`，回调应付优先 `RealPrice`（见 pay-api 的 `docs/optimization-2026-11-19.md`）。订单模型和支付流水的单位注释也不相同。
 
 ### P1 按订单号查询没有商户，也没有条数上限
 
