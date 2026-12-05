@@ -23,9 +23,10 @@ type Model struct {
 	StoreID  string `json:"store_id" bson:"store_id"`
 	// 三方会员id （例如：微信的openid )
 	MemberID string `json:"member_id" bson:"member_id"`
-	// 内部会员id (会员id 对应的mongodb id hex）
+	// 会员账号（member_detail_data.identity.account_id，形如 AC0000000）。
+	// 与 pay-api 扫码 / 余额支付的实际写入一致；查流水、合并会员都按这个字段。
 	AccountID string `json:"account_id" bson:"account_id"`
-	// 内部会员用户id（AC0000000）
+	// 会员文档 _id 的 hex（member_detail_data._id）。回调类流水写入时可能为空，由会员服务后续补绑。
 	UserID     string `json:"user_id" bson:"user_id"`
 	OrderID    string `json:"order_id" bson:"order_id"`
 	MerchantID string `json:"merchant_id" bson:"merchant_id"`
